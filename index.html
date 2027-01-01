@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Jashu ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #120b12;
+  color: white;
+  text-align: center;
+}
+
+#lock {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(135deg,#160b17,#5b183e);
+}
+
+#lock h1 {
+  color: #ff8fbd;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+#lock input {
+  padding: 13px;
+  width: 220px;
+  border: 2px solid pink;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 18px;
+  margin: 15px;
+}
+
+button {
+  background: #ff5c9d;
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background: #e52e7c;
+}
+
+#website {
+  display: none;
+}
+
+section {
+  min-height: 100vh;
+  padding: 70px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#170d19,#42152f);
+  border-bottom: 1px solid #73334f;
+}
+
+h1 {
+  color: #ff9bc5;
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.gallery img {
+  width: 220px;
+  height: 260px;
+  object-fit: cover;
+  border: 3px solid #ff8fbd;
+  border-radius: 18px;
+}
+
+.letter {
+  background: #2a1425;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 650px;
+  border: 1px solid pink;
+}
+
+#answer {
+  font-size: 25px;
+  color: #ff9bc5;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock">
+  <div class="heart">❤️</div>
+  <h1>Hey Jashu!</h1>
+  <p>A little surprise is waiting for you...</p>
+  <p>Enter our secret password 💗</p>
+
+  <input type="password" id="password"
+         placeholder="Enter password">
+
+  <button onclick="unlock()">Unlock My Love ❤️</button>
+  <p id="error"></p>
+</div>
+
+<div id="website">
+
+<section>
+  <div class="heart">💌</div>
+  <h1>For My Jashu ❤️</h1>
+  <p>I have something special to tell you...</p>
+  <button onclick="nextSection('newyear')">
+    Open Your Surprise 💗
+  </button>
+</section>
+
+<section id="newyear">
+  <h1>Happy New Year 2027! 🎆</h1>
+  <div class="heart">❤️</div>
+  <p>
+    Another year, another 365 days...
+    and I still want you by my side.
+    You are one of my favourite parts of life.
+  </p>
+</section>
+
+<section id="memories">
+  <h1>Our Little World 💕</h1>
+  <p>Some moments that will always be special to me.</p>
+
+  <div class="gallery">
+    <img src="images/photo1.jpg" alt="Our memory 1">
+    <img src="images/photo2.jpg" alt="Our memory 2">
+    <img src="images/photo3.jpg" alt="Our memory 3">
+  </div>
+</section>
+
+<section id="letter">
+  <h1>A Little Letter For You 💌</h1>
+
+  <div class="letter">
+    <p>
+      Dear Jashu ❤️,<br><br>
+
+      Thank you for being a special part of my life.
+      This year had happy moments, sad moments,
+      little fights, smiles and beautiful memories.<br><br>
+
+      No matter how many ups and downs come,
+      I hope we keep understanding each other,
+      supporting each other and making more memories.<br><br>
+
+      I may not always express everything perfectly,
+      but you truly mean a lot to me.<br><br>
+
+      Happy New Year, my favourite person! ❤️<br><br>
+
+      With lots of love 💗
+    </p>
+  </div>
+</section>
+
+<section>
+  <h1>One Question, Jashu... 🥺</h1>
+  <p>Will you stay with me and make more beautiful memories in 2027?</p>
+
+  <button onclick="showAnswer()">YES ❤️</button>
+  <p id="answer"></p>
+</section>
+
+</div>
+
+<script>
+function unlock() {
+  let pass = document.getElementById("password").value;
+
+  if (pass === "1608") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("website").style.display = "block";
+  } else {
+    document.getElementById("error").innerText =
+      "Wrong password! Try again ❤️";
+  }
+}
+
+function nextSection(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function showAnswer() {
+  document.getElementById("answer").innerText =
+    "Yayyy! I love you so much Jashu! ❤️🥹";
+}
+</script>
+
+</body>
+</html>
